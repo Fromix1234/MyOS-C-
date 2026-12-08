@@ -192,3 +192,25 @@ enumerated and no recovered script has been executed or restored. R0 remains
   and VirtualBox boot record; no new build or boot test was executed on
   2026-12-08. Clean-build repeatability and non-Windows paths remain open.
 - **R2–R7:** not started or not evidenced as complete by this audit.
+
+
+### 7.6 Rename audit — 2026-12-08
+
+A source-backed classification of legacy identifiers is recorded in
+`docs/RENAME_CLASSIFICATION_2026-12-08.md`. It distinguishes public branding
+and distribution metadata from the shared kernel/shell ABI and the MyFS on-disk
+signature. No source identifiers or binary formats were changed during this
+audit.
+
+- Public product strings and artifact names are eligible for a coordinated
+  DreamOS rename.
+- The `SYS_*` syscall contract, shared structure layouts, and `MYFS` magic are
+  preserved for 1.0.0 unless a separately versioned compatibility migration
+  is designed and tested.
+- Both ISO builders must be updated together and their generated metadata
+  compared.
+- The machine-specific path in `run.bat` is a portability defect, not a
+  branding requirement, and should be fixed separately.
+
+**Status:** rename analysis documented; implementation and build/ISO/boot
+validation remain open. No ABI, MyFS, or boot-sector changes were made.
