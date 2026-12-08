@@ -155,20 +155,40 @@ ISO path was verified as well:
 - Not yet verified: Linux/macOS build, Rust kernel build, UEFI boot,
   installer.
 
-### 7.4 Test inventory status
+### 7.4 Test inventory status — updated 2026-12-08
 
 `release/dreamos-stable` removed 39 legacy `test_*.ps1` and `mcp/*` scripts
-without the classification required by R0. They remain recoverable from git
-history (`e9a1cde` and earlier), but the release branch currently ships with
-no automated regression tests. R0 is therefore **not complete**: the removed
-scripts still need to be classified as regression, diagnostic, experiment, or
-obsolete, and any regression tests worth keeping must be restored under a
-documented test layout.
+without the classification required by R0. A partial historical review has
+now classified the intent of the following scripts:
 
-### 7.5 Updated work-package status
+- `test_wtest.ps1`: storage write/read diagnostic; unsafe to restore unchanged
+  because it contains fixed workstation paths and operates through QEMU.
+- `test_cmd.ps1`: console/command and Snake UI integration candidate.
+- `test_dock.ps1`, `test_glass.ps1`, `test_mouse.ps1`: desktop/input
+  regression candidates.
+- `test_glass2.ps1`: likely duplicate/experiment; unique assertion not yet
+  established.
+- `test_splash.ps1`: boot splash timing and serial-log diagnostic/regression
+  candidate.
+- `mcp/myos-bench.mjs`: developer QEMU/MCP diagnostic harness, not a shipping
+  OS test dependency.
+- `mcp/_selftest.mjs`: self-test for the developer harness, separate from OS
+  regression coverage.
 
-- **R0:** in progress — branch baseline recorded; test classification pending.
-- **R1:** partially verified — Windows BIOS build and boot pass for both the
-  HDD image and the ISO; clean-build repeatability and non-Windows paths
-  pending.
-- **R2–R7:** unchanged.
+The classification and safety rules are recorded in
+`docs/TEST_RECOVERY_CLASSIFICATION_2026-12-08.md`. A maintained test-suite
+entry point and proposed directory layout are recorded in `tests/README.md`.
+
+**Important limitation:** this is a partial classification based on inspected
+historical diffs. The complete set of 39 deleted paths has not yet been
+enumerated and no recovered script has been executed or restored. R0 remains
+**in progress**, not complete.
+
+### 7.5 Updated work-package status — 2026-12-08
+
+- **R0:** in progress — baseline inventory recorded; partial test classification
+  documented; full recursive inventory and all 39 historical paths still open.
+- **R1:** partially verified by the historical 2026-11-26 Windows BIOS build
+  and VirtualBox boot record; no new build or boot test was executed on
+  2026-12-08. Clean-build repeatability and non-Windows paths remain open.
+- **R2–R7:** not started or not evidenced as complete by this audit.
